@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signaler un bug Mission Chrono</title>
+<meta name="description" content="Signalez un bug ou proposez une amélioration de l'application Mission Chrono.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f4f5f8;
+    --surface: #ffffff;
+    --ink: #161b22;
+    --ink-2: #565f6d;
+    --ink-3: #87909c;
+    --accent: #1d4ed8;
+    --accent-soft: #eaf0ff;
+    --rule: #dfe3ea;
+    --tag-bg: #eef1f5;
+    --grid-line: rgba(29, 78, 216, 0.05);
+    --focus: #1d4ed8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #05070c;
+      --surface: #0d1220;
+      --ink: #e8ebf1;
+      --ink-2: #97a2b6;
+      --ink-3: #5f6a80;
+      --accent: #6f9bff;
+      --accent-soft: rgba(111, 155, 255, 0.12);
+      --rule: #212a3d;
+      --tag-bg: #131a2a;
+      --grid-line: rgba(111, 155, 255, 0.06);
+      --focus: #6f9bff;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #05070c;
+    --surface: #0d1220;
+    --ink: #e8ebf1;
+    --ink-2: #97a2b6;
+    --ink-3: #5f6a80;
+    --accent: #6f9bff;
+    --accent-soft: rgba(111, 155, 255, 0.12);
+    --rule: #212a3d;
+    --tag-bg: #131a2a;
+    --grid-line: rgba(111, 155, 255, 0.06);
+    --focus: #6f9bff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 64px 24px 120px;
+  }
+
+  /* ---------- Header / dossier stamp ---------- */
+
+  .dossier {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 36px clamp(20px, 5vw, 48px);
+    margin-bottom: 48px;
+  }
+
+  .dossier-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 22px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .brand-mark::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .doc-meta {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    text-align: right;
+    letter-spacing: 0.02em;
+    line-height: 1.8;
+  }
+  .doc-meta strong { color: var(--ink-2); font-weight: 500; }
+
+  h1 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 10px;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  .dossier-sub {
+    color: var(--ink-2);
+    font-size: 16px;
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  .tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    background: var(--tag-bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 5px 9px;
+  }
+
+  /* ---------- Layout: index + content ---------- */
+
+  .layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  nav.index {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-right: 8px;
+    border-right: 1px solid var(--rule);
+  }
+  nav.index a {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 6px 0;
+    display: flex;
+    gap: 8px;
+    border-left: 2px solid transparent;
+    padding-left: 10px;
+    margin-left: -1px;
+  }
+  nav.index a span { color: var(--ink-3); }
+  nav.index a:hover { color: var(--accent); border-left-color: var(--accent); }
+
+  main { min-width: 0; }
+
+  section {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--rule);
+    scroll-margin-top: 20px;
+  }
+  section:last-of-type { border-bottom: none; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .section-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 3px 8px;
+    flex-shrink: 0;
+  }
+  h2 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.005em;
+    margin: 0;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  section p { margin: 0 0 14px; max-width: 68ch; color: var(--ink); }
+  section p.lead { color: var(--ink-2); }
+  section p:last-child { margin-bottom: 0; }
+
+  h3 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 14.5px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 22px 0 10px;
+  }
+
+  ul.data-list { list-style: none; margin: 0 0 14px; padding: 0; max-width: 68ch; }
+  ul.data-list li {
+    padding: 10px 0 10px 20px;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+  ul.data-list li:first-child { border-top: none; }
+  ul.data-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 19px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  ul.data-list b { color: var(--ink); font-weight: 600; }
+
+  ul.plain { margin: 0 0 14px; padding-left: 20px; max-width: 68ch; }
+  ul.plain li { margin-bottom: 6px; }
+
+  .callout {
+    background: var(--accent-soft);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 16px 18px;
+    margin: 18px 0;
+    max-width: 68ch;
+  }
+  .callout p { margin: 0; font-size: 15.5px; color: var(--ink); }
+  .callout p + p { margin-top: 8px; }
+
+  .fine {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 10px;
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    max-width: 68ch;
+  }
+  .contact-card + .contact-card { margin-top: 12px; }
+  .contact-card .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .contact-card .value {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .contact-card a.btn {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 13.5px;
+    text-decoration: none;
+    color: var(--surface);
+    background: var(--accent);
+    padding: 10px 18px;
+    border-radius: 5px;
+    letter-spacing: 0.01em;
+  }
+  .contact-card a.btn:hover { opacity: 0.92; }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-3);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.index {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+    }
+    nav.index a { border-left: none; padding-left: 0; }
+    .doc-meta { text-align: left; }
+    .dossier-top { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    section { scroll-behavior: smooth; }
+  }
+
+  form.bug { display: grid; gap: 18px; max-width: 640px; }
+  .champ { display: grid; gap: 6px; }
+  .champ label, fieldset legend { font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); }
+  .champ .aide { font-size: 13px; color: var(--ink-3); }
+  input[type=text], input[type=email], select, textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 11px 12px;
+  }
+  textarea { min-height: 150px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--focus); outline-offset: 1px; border-color: transparent; }
+  fieldset { border: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .niveau { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--rule); border-radius: 8px; padding: 12px; background: var(--surface); cursor: pointer; }
+  .niveau:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .niveau input { margin-top: 4px; accent-color: var(--accent); }
+  .niveau b { display: block; font-family: 'Archivo', sans-serif; font-size: 14.5px; }
+  .niveau span { font-size: 13.5px; color: var(--ink-2); }
+  .pastille { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  button.envoyer { justify-self: start; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 15px; color: #fff; background: var(--accent); border: none; border-radius: 8px; padding: 13px 22px; cursor: pointer; }
+  button.envoyer:disabled { opacity: 0.6; cursor: wait; }
+  .statut { font-size: 15px; padding: 12px 14px; border-radius: 8px; }
+  .statut[hidden] { display: none; }
+  .statut.ok { background: #e6f6ec; color: #13532c; }
+  .statut.erreur { background: #fdecec; color: #7a1b1b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .statut.ok { background: #0f2a1a; color: #9be3b4; } :root:not([data-theme="light"]) .statut.erreur { background: #2c1212; color: #f3a9a9; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="dossier">
+    <div class="dossier-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <a href="/" style="color:inherit;text-decoration:none">Mission Chrono</a>
+      </div>
+      <div class="doc-meta">
+        RAPPORT DE BUG<br>
+        <strong>Application mobile</strong>
+      </div>
+    </div>
+    <h1>Signaler un bug</h1>
+    <p class="dossier-sub">Un souci sur l'application ? Une idée pour l'améliorer ? Décrivez-le ici : votre message arrive directement à l'équipe Mission Chrono.</p>
+  </div>
+
+  <main>
+    <section>
+      <form class="bug" id="bug-form" novalidate>
+        <div class="champ">
+          <label for="nom">Nom ou pseudo</label>
+          <input type="text" id="nom" name="nom" maxlength="80" autocomplete="nickname" required>
+        </div>
+        <div class="champ">
+          <label for="email">E-mail de contact</label>
+          <input type="email" id="email" name="email" maxlength="160" autocomplete="email" inputmode="email" required>
+          <span class="aide">Pour pouvoir vous répondre. Il n'est jamais affiché ni partagé.</span>
+        </div>
+        <div class="champ">
+          <label for="ecran">Écran ou section de l'application</label>
+          <input type="text" id="ecran" name="ecran" maxlength="120" placeholder="Ex. : Publier une mission, Profil, Connexion…">
+        </div>
+        <fieldset>
+          <legend>Comment considérez-vous ce bug ?</legend>
+          <label class="niveau"><input type="radio" name="gravite" value="P1" required>
+            <div><b><span class="pastille" style="background:#dc2626"></span>Rouge P1 : bloquant</b><span>Le bug empêche de continuer à utiliser l'application.</span></div></label>
+          <label class="niveau"><input type="radio" name="gravite" value="P2">
+            <div><b><span class="pastille" style="background:#ea8a0c"></span>Orange P2 : gênant</b><span>On peut continuer, mais ce n'est pas pratique.</span></div></label>
+          <label class="niveau"><input type="radio" name="gravite" value="suggestion">
+            <div><b><span class="pastille" style="background:#16a34a"></span>Vert : suggestion d'amélioration</b><span>Pour une meilleure expérience (prise en compte lors des mises à jour).</span></div></label>
+        </fieldset>
+        <div class="champ">
+          <label for="details">Que s'est-il passé ?</label>
+          <textarea id="details" name="details" maxlength="4000" required placeholder="Ce que vous faisiez, ce qui s'est passé, votre téléphone (iPhone ou Android)…"></textarea>
+        </div>
+        <div class="piege" aria-hidden="true">
+          <label for="siteweb">Ne pas remplir</label>
+          <input type="text" id="siteweb" name="siteweb" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="statut" id="statut" role="status" aria-live="polite" hidden></p>
+        <button type="submit" class="envoyer" id="envoyer">Envoyer le rapport</button>
+        <p class="fine">Vos informations servent uniquement à traiter votre signalement et à vous répondre. Voir la <a href="/confidentialite/#signalements">politique de confidentialité</a>. Vous pouvez aussi écrire à <a href="mailto:missionchrono.service@gmail.com">missionchrono.service@gmail.com</a>.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>Mission Chrono — EsoConnect · <a href="/mentions-legales/">Mentions légales</a></span>
+    <span>© 2026 Abel NTELA EI (EsoConnect). Tous droits réservés.</span>
+  </footer>
+
+</div>
+<script>
+(function () {
+  var URL_API = 'https://api.missionchrono.fr/signaler-bug';
+  var form = document.getElementById('bug-form');
+  var bouton = document.getElementById('envoyer');
+  var statut = document.getElementById('statut');
+  function afficher(texte, ok) {
+    statut.textContent = texte;
+    statut.className = 'statut ' + (ok ? 'ok' : 'erreur');
+    statut.hidden = false;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = new FormData(form);
+    var donnees = {
+      nom: (f.get('nom') || '').trim(),
+      email: (f.get('email') || '').trim(),
+      ecran: (f.get('ecran') || '').trim(),
+      gravite: f.get('gravite') || '',
+      details: (f.get('details') || '').trim(),
+      siteweb: f.get('siteweb') || ''
+    };
+    if (!donnees.nom) return afficher('Indiquez votre nom ou pseudo.', false);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(donnees.email)) return afficher('Adresse e-mail invalide.', false);
+    if (!donnees.gravite) return afficher('Choisissez le niveau du bug.', false);
+    if (donnees.details.length < 10) return afficher('Décrivez ce qui s\'est passé (10 caractères minimum).', false);
+    bouton.disabled = true;
+    bouton.textContent = 'Envoi en cours…';
+    fetch(URL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j.ok) { afficher('✓ Rapport envoyé à l\'équipe Mission Chrono. Merci !', true); form.reset(); }
+        else afficher(res.j.erreur || 'Erreur lors de l\'envoi. Réessayez plus tard.', false);
+      })
+      .catch(function () { afficher('Erreur lors de l\'envoi. Vérifiez votre connexion et réessayez.', false); })
+      .then(function () { bouton.disabled = false; bouton.textContent = 'Envoyer le rapport'; });
+  });
+})();
+</script>
+</body>
+</html>
