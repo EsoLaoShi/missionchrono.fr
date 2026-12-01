@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditions d'utilisation Mission Chrono</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f4f5f8;
+    --surface: #ffffff;
+    --ink: #161b22;
+    --ink-2: #565f6d;
+    --ink-3: #87909c;
+    --accent: #1d4ed8;
+    --accent-soft: #eaf0ff;
+    --rule: #dfe3ea;
+    --tag-bg: #eef1f5;
+    --grid-line: rgba(29, 78, 216, 0.05);
+    --focus: #1d4ed8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #05070c;
+      --surface: #0d1220;
+      --ink: #e8ebf1;
+      --ink-2: #97a2b6;
+      --ink-3: #5f6a80;
+      --accent: #6f9bff;
+      --accent-soft: rgba(111, 155, 255, 0.12);
+      --rule: #212a3d;
+      --tag-bg: #131a2a;
+      --grid-line: rgba(111, 155, 255, 0.06);
+      --focus: #6f9bff;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #05070c;
+    --surface: #0d1220;
+    --ink: #e8ebf1;
+    --ink-2: #97a2b6;
+    --ink-3: #5f6a80;
+    --accent: #6f9bff;
+    --accent-soft: rgba(111, 155, 255, 0.12);
+    --rule: #212a3d;
+    --tag-bg: #131a2a;
+    --grid-line: rgba(111, 155, 255, 0.06);
+    --focus: #6f9bff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 64px 24px 120px;
+  }
+
+  /* ---------- Header / dossier stamp ---------- */
+
+  .dossier {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 36px clamp(20px, 5vw, 48px);
+    margin-bottom: 48px;
+  }
+
+  .dossier-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 22px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .brand-mark::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .doc-meta {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    text-align: right;
+    letter-spacing: 0.02em;
+    line-height: 1.8;
+  }
+  .doc-meta strong { color: var(--ink-2); font-weight: 500; }
+
+  h1 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 10px;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  .dossier-sub {
+    color: var(--ink-2);
+    font-size: 16px;
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  .tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    background: var(--tag-bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 5px 9px;
+  }
+
+  /* ---------- Layout: index + content ---------- */
+
+  .layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  nav.index {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-right: 8px;
+    border-right: 1px solid var(--rule);
+  }
+  nav.index a {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 6px 0;
+    display: flex;
+    gap: 8px;
+    border-left: 2px solid transparent;
+    padding-left: 10px;
+    margin-left: -1px;
+  }
+  nav.index a span { color: var(--ink-3); }
+  nav.index a:hover { color: var(--accent); border-left-color: var(--accent); }
+
+  main { min-width: 0; }
+
+  section {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--rule);
+    scroll-margin-top: 20px;
+  }
+  section:last-of-type { border-bottom: none; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .section-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 3px 8px;
+    flex-shrink: 0;
+  }
+  h2 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.005em;
+    margin: 0;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  section p { margin: 0 0 14px; max-width: 68ch; color: var(--ink); }
+  section p.lead { color: var(--ink-2); }
+  section p:last-child { margin-bottom: 0; }
+
+  h3 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 14.5px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 22px 0 10px;
+  }
+
+  ul.data-list { list-style: none; margin: 0 0 14px; padding: 0; max-width: 68ch; }
+  ul.data-list li {
+    padding: 10px 0 10px 20px;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+  ul.data-list li:first-child { border-top: none; }
+  ul.data-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 19px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  ul.data-list b { color: var(--ink); font-weight: 600; }
+
+  ul.plain { margin: 0 0 14px; padding-left: 20px; max-width: 68ch; }
+  ul.plain li { margin-bottom: 6px; }
+
+  .callout {
+    background: var(--accent-soft);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 16px 18px;
+    margin: 18px 0;
+    max-width: 68ch;
+  }
+  .callout p { margin: 0; font-size: 15.5px; color: var(--ink); }
+  .callout p + p { margin-top: 8px; }
+
+  .fine {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 10px;
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    max-width: 68ch;
+  }
+  .contact-card + .contact-card { margin-top: 12px; }
+  .contact-card .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .contact-card .value {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .contact-card a.btn {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 13.5px;
+    text-decoration: none;
+    color: var(--surface);
+    background: var(--accent);
+    padding: 10px 18px;
+    border-radius: 5px;
+    letter-spacing: 0.01em;
+  }
+  .contact-card a.btn:hover { opacity: 0.92; }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-3);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.index {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+    }
+    nav.index a { border-left: none; padding-left: 0; }
+    .doc-meta { text-align: left; }
+    .dossier-top { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    section { scroll-behavior: smooth; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="dossier">
+    <div class="dossier-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Mission Chrono
+      </div>
+      <div class="doc-meta">
+        RÉF&nbsp;: MC-CGU-2026<br>
+        <strong>Mise à jour&nbsp;:</strong> 01.12.2026<br>
+        <strong>Version&nbsp;:</strong> 1.0
+      </div>
+    </div>
+    <h1>Conditions générales d'utilisation</h1>
+    <p class="dossier-sub">Les règles d'utilisation de Mission Chrono, l'application de mise en relation pour le covoiturage du quotidien. En créant un compte, vous acceptez ces conditions.</p>
+    <div class="tags">
+      <span class="tag">Édité par EsoConnect</span>
+      <span class="tag">Gratuit – phase pilote</span>
+      <span class="tag">Droit français</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="index" aria-label="Sommaire">
+      <a href="#editeur"><span>01</span> Éditeur</a>
+      <a href="#objet"><span>02</span> Objet du service</a>
+      <a href="#compte"><span>03</span> Compte</a>
+      <a href="#gratuite"><span>04</span> Gratuité</a>
+      <a href="#trajets"><span>05</span> Trajets et frais</a>
+      <a href="#engagements"><span>06</span> Vos engagements</a>
+      <a href="#responsabilite"><span>07</span> Responsabilité</a>
+      <a href="#suppression"><span>08</span> Suspension, suppression</a>
+      <a href="#donnees"><span>09</span> Données personnelles</a>
+      <a href="#propriete"><span>10</span> Propriété</a>
+      <a href="#modifications"><span>11</span> Modifications</a>
+      <a href="#droit"><span>12</span> Droit applicable</a>
+    </nav>
+
+    <main>
+
+      <section id="editeur">
+        <div class="section-head"><span class="section-num">01</span><h2>Éditeur et hébergement</h2></div>
+        <p>Mission Chrono est éditée par <b>Abel NTELA, entrepreneur individuel (EI)</b>, sous le nom commercial <b>EsoConnect</b>, SIREN 853&nbsp;235&nbsp;059 (ci-après « EsoConnect »). Coordonnées complètes dans les <a href="/mentions-legales/">mentions légales</a>. Contact&nbsp;: <a href="mailto:missionchrono.service@gmail.com">missionchrono.service@gmail.com</a>.</p>
+        <p>Le serveur et la base de données de l'application sont hébergés par <b>Clever Cloud SAS</b>, Nantes, France (données situées en région Paris). Le site missionchrono.fr est hébergé par <b>GitHub, Inc.</b> (GitHub Pages), San Francisco, États-Unis.</p>
+      </section>
+
+      <section id="objet">
+        <div class="section-head"><span class="section-num">02</span><h2>Objet du service</h2></div>
+        <p>Mission Chrono permet à ses membres de <b>se mettre en relation</b> pour partager des trajets du quotidien, à titre personnel et civil&nbsp;: trajets domicile-travail, partage d'un taxi ou d'un VTC, trajets réguliers («&nbsp;missions quotidiennes&nbsp;»). Le mot «&nbsp;mission&nbsp;» y désigne simplement un trajet.</p>
+        <p>EsoConnect fournit uniquement l'outil de mise en relation. <b>Elle n'organise pas les trajets, n'est pas transporteur et n'est pas partie aux accords passés entre membres.</b></p>
+        <div class="callout">
+          <p>Mission Chrono est une initiative indépendante. Elle n'est ni éditée, ni financée, ni approuvée par le ministère des Armées, le ministère de l'Intérieur ou toute autre administration.</p>
+        </div>
+      </section>
+
+      <section id="compte">
+        <div class="section-head"><span class="section-num">03</span><h2>Accès et compte</h2></div>
+        <ul class="plain">
+          <li>L'application est réservée aux personnes <b>majeures</b>.</li>
+          <li>Vous créez un compte avec des informations exactes (nom et prénom, pseudonyme, adresse e-mail, téléphone) et les tenez à jour.</li>
+          <li>Votre compte est personnel. Vous gardez votre mot de passe confidentiel et restez responsable de l'utilisation de votre compte.</li>
+          <li>L'option «&nbsp;Se souvenir de moi&nbsp;» enregistre vos identifiants dans l'espace chiffré de votre téléphone&nbsp;: ne l'activez que sur un appareil qui vous appartient.</li>
+        </ul>
+      </section>
+
+      <section id="gratuite">
+        <div class="section-head"><span class="section-num">04</span><h2>Gratuité – phase pilote</h2></div>
+        <p>Pendant la phase pilote, l'utilisation de Mission Chrono est <b>entièrement gratuite</b>&nbsp;: aucun abonnement, aucune commission, aucune donnée bancaire demandée.</p>
+        <p>Si une offre payante devait être proposée plus tard, elle serait annoncée à l'avance, décrite dans une nouvelle version de ces conditions et ne s'appliquerait qu'avec votre accord.</p>
+      </section>
+
+      <section id="trajets">
+        <div class="section-head"><span class="section-num">05</span><h2>Trajets et partage des frais</h2></div>
+        <p>Les trajets proposés relèvent du <b>covoiturage</b>&nbsp;: un conducteur partage son trajet et, le cas échéant, ses frais (carburant, péage) avec ses passagers, <b>sans en tirer de bénéfice</b>. Toute activité de transport rémunéré est interdite sur Mission Chrono.</p>
+        <p>Le montant éventuel et le mode de règlement sont convenus <b>directement entre les membres</b>, en dehors de l'application. Mission Chrono n'encaisse et ne reverse aucune somme.</p>
+        <p>Pour un taxi ou un VTC partagé, la course reste soumise aux conditions du professionnel choisi&nbsp;; les membres se répartissent librement son prix.</p>
+      </section>
+
+      <section id="engagements">
+        <div class="section-head"><span class="section-num">06</span><h2>Vos engagements</h2></div>
+        <h3>Si vous conduisez</h3>
+        <ul class="plain">
+          <li>Être titulaire d'un permis de conduire valide.</li>
+          <li>Utiliser un véhicule assuré, en bon état et conforme à la réglementation.</li>
+          <li>Ne pas proposer plus de places que le véhicule n'en autorise et respecter le code de la route.</li>
+        </ul>
+        <h3>Pour tous les membres</h3>
+        <ul class="plain">
+          <li>Publier des trajets réels et les tenir à jour (annulation dès que possible en cas d'empêchement).</li>
+          <li>Se comporter avec respect et courtoisie envers les autres membres.</li>
+          <li>Utiliser les coordonnées des autres membres uniquement pour organiser le trajet concerné.</li>
+          <li>Ne publier aucun contenu illicite, injurieux, discriminatoire ou trompeur.</li>
+          <li>Ne pas publier d'information sensible ou couverte par le secret professionnel, de la défense ou de la sécurité (lieux ou horaires d'opérations, informations sur des sites protégés, etc.).</li>
+          <li>Ne pas tenter de contourner la sécurité de l'application ni d'en extraire les données.</li>
+        </ul>
+      </section>
+
+      <section id="responsabilite">
+        <div class="section-head"><span class="section-num">07</span><h2>Responsabilité</h2></div>
+        <p>Chaque membre est responsable des informations qu'il publie et du trajet qu'il effectue. EsoConnect ne vérifie pas l'identité, le permis, l'assurance ou le véhicule des membres et ne peut être tenue responsable du déroulement d'un trajet, d'un retard, d'une annulation ou d'un différend entre membres.</p>
+        <p>Nous mettons tout en œuvre pour que l'application fonctionne correctement, sans pouvoir garantir une disponibilité permanente&nbsp;: des interruptions peuvent survenir, notamment pour maintenance. Rien dans ces conditions ne limite les droits que vous tenez de la loi.</p>
+        <p>Vous pouvez signaler un problème ou un comportement inapproprié depuis l'application (Profil&nbsp;› Documents et aide&nbsp;› Signaler un bug) ou à l'adresse de contact.</p>
+      </section>
+
+      <section id="suppression">
+        <div class="section-head"><span class="section-num">08</span><h2>Suspension et suppression du compte</h2></div>
+        <p>Vous pouvez <b>supprimer votre compte à tout moment</b> depuis l'application (Profil&nbsp;› Supprimer mon compte). La suppression est immédiate et définitive&nbsp;: votre compte, vos trajets, véhicules, bagages et notifications sont effacés, et les membres concernés par vos trajets à venir en sont avertis.</p>
+        <p>En cas de manquement à ces conditions, nous pouvons suspendre ou supprimer un compte, après avertissement sauf en cas d'urgence ou de manquement grave.</p>
+      </section>
+
+      <section id="donnees">
+        <div class="section-head"><span class="section-num">09</span><h2>Données personnelles</h2></div>
+        <p>Le traitement de vos données est décrit dans notre <a href="/confidentialite/">politique de confidentialité</a>.</p>
+      </section>
+
+      <section id="propriete">
+        <div class="section-head"><span class="section-num">10</span><h2>Propriété intellectuelle</h2></div>
+        <p>L'application, son nom, son logo et ses contenus sont la propriété d'EsoConnect. Vous disposez d'un droit d'utilisation personnel et non exclusif, limité à l'usage normal de l'application.</p>
+      </section>
+
+      <section id="modifications">
+        <div class="section-head"><span class="section-num">11</span><h2>Modification des conditions</h2></div>
+        <p>Ces conditions peuvent évoluer avec l'application. La date en haut de ce document est alors actualisée et, en cas de changement important, vous en êtes informé dans l'application. Si vous n'acceptez pas les nouvelles conditions, vous pouvez supprimer votre compte.</p>
+      </section>
+
+      <section id="droit">
+        <div class="section-head"><span class="section-num">12</span><h2>Droit applicable et litiges</h2></div>
+        <p>Ces conditions sont soumises au droit français. En cas de difficulté, écrivez-nous d'abord&nbsp;: nous cherchons une solution amiable. À défaut, le litige sera porté devant les tribunaux compétents selon les règles de droit commun.</p>
+        <div class="contact-card">
+          <div>
+            <div class="label">Adresse e-mail</div>
+            <div class="value mono">missionchrono.service@gmail.com</div>
+          </div>
+          <a class="btn" href="mailto:missionchrono.service@gmail.com">Écrire un e-mail</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <span>Mission Chrono — EsoConnect</span>
+    <span>© 2026 EsoConnect. Tous droits réservés.</span>
+  </footer>
+
+</div>
+</body>
+</html>
